@@ -34,6 +34,7 @@ namespace Cheprasov.Editor
             Object.DestroyImmediate(player.GetComponent<CapsuleCollider>());
             player.AddComponent<CharacterController>();
             player.AddComponent<ThirdPersonPlayer>();
+            player.AddComponent<DistrictMission>();
 
             var cameraObject = new GameObject("Third Person Camera");
             cameraObject.tag = "MainCamera";
