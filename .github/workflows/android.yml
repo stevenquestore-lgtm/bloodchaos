@@ -10,6 +10,9 @@ on:
       - "ProjectSettings/**"
       - ".github/workflows/android.yml"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Unity Android build
@@ -17,6 +20,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check Unity license secret
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Unity Personal license is not connected. Add the UNITY_LICENSE repository secret, then run this workflow again."
+            exit 1
+          fi
 
       - name: Build APK with Unity
         uses: game-ci/unity-builder@v4
@@ -27,6 +40,7 @@ jobs:
           unityVersion: 6000.0.35f1
           targetPlatform: Android
           buildMethod: Cheprasov.Editor.BuildAndroid.PerformBuild
+          androidExportType: androidPackage
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
